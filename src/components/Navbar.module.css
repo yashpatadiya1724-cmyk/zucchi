@@ -50,13 +50,95 @@
   transition: filter var(--transition-normal);
 }
 
-.nav {
+.menuContainer {
   display: none;
 }
 
 @media (min-width: 1024px) {
+  .menuContainer {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
   .nav {
     display: block;
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+/* On dark backgrounds (like before scroll on hero), make hamburger white, 
+   but since Navbar has no background before scroll, it might be white text. 
+   Assuming standard var(--color-primary) for now, which is black. */
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+@media (max-width: 1023px) {
+  .hamburger {
+    display: flex;
+  }
+  
+  .menuContainer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--color-bg);
+    padding: 6rem 2rem 2rem;
+    gap: 2rem;
+    transform: translateY(-100%);
+    transition: transform var(--transition-normal);
+    z-index: 999;
+  }
+
+  .menuContainer.menuOpen {
+    transform: translateY(0);
+  }
+
+  .nav {
+    display: block;
+    width: 100%;
+  }
+
+  .navList {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 1.5rem;
   }
 }
 
