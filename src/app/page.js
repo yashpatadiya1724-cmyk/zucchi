@@ -2,6 +2,7 @@ import Hero from '../components/Hero';
 import ProductMarquee from '../components/ProductMarquee';
 import TrendingStones from '../components/TrendingStones';
 import TajMahalSection from '../components/TajMahalSection';
+import CoatOfArmsSection from '../components/CoatOfArmsSection';
 import Image from 'next/image';
 import styles from './page.module.css';
 
@@ -17,25 +18,7 @@ export default function Home() {
       <TrendingStones />
 
       {/* Coat of Arms Section */}
-      <section className={`section-padding ${styles.coatOfArmsSection}`}>
-        <div className={`container ${styles.coatOfArmsContainer}`}>
-          <div className={styles.coatImage}>
-            <Image 
-              src="/images/zucchi/image_6_Brasao-Zucchi-e1748031432236.png" 
-              alt="Coat of Arms" 
-              width={150} 
-              height={192} 
-            />
-          </div>
-          <h3>Coat of Arms</h3>
-          <p>
-            Our roots are in Italy. There, people lived on agriculture. Here, we maintain the tradition, 
-            cultivating stones instead of land. And just like a good wine, nature takes its time. 
-            We are here to respect its process. Learn more about our history.
-          </p>
-          <a href="#" className={styles.link}>Learn more →</a>
-        </div>
-      </section>
+      <CoatOfArmsSection />
 
       {/* Legacy Section */}
       <section id="legacy" className={`section-padding ${styles.materialsSection}`}>

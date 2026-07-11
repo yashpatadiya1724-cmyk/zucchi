@@ -3,11 +3,11 @@ import styles from './TrendingStones.module.css';
 
 export default function TrendingStones() {
   const stones = [
-    { src: '/images/zucchi/image_7_Pedra-natural-Amazon-scaled.png', title: 'Cipollino' },
-    { src: '/images/zucchi/image_8_Pedra-natural-Agatha-Blue.png', title: 'Rosso Levanto' },
-    { src: '/images/zucchi/image_16_Iris-White.png', title: 'Statuario' },
-    { src: '/images/zucchi/image_11_Matarazzo-scaled.png', title: 'Sahara Noir' },
-    { src: '/images/zucchi/image_13_Taj-Mahal-2.png', title: 'Fior di Bosco' },
+    { src: '/images/zucchi/cipollino.png', title: 'Cipollino' },
+    { src: '/images/zucchi/rosso_levanto.png', title: 'Rosso Levanto' },
+    { src: '/images/zucchi/statuario.png', title: 'Statuario' },
+    { src: '/images/zucchi/sahara_noir.png', title: 'Sahara Noir' },
+    { src: '/images/zucchi/fior_di_bosco.png', title: 'Fior di Bosco' },
   ];
 
   return (

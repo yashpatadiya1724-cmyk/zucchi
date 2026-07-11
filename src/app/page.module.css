@@ -49,33 +49,6 @@
   transform: scale(1.05);
 }
 
-/* Coat of Arms Section */
-.coatOfArmsSection {
-  background-color: var(--color-light-bg);
-  text-align: center;
-}
-
-.coatOfArmsContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.coatImage {
-  margin-bottom: 2rem;
-}
-
-.coatOfArmsContainer h3 {
-  margin-bottom: 1rem;
-}
-
-.coatOfArmsContainer p {
-  color: var(--color-secondary);
-  margin-bottom: 2rem;
-}
-
 /* Materials Section */
 .materialsSection {
   background-color: var(--color-bg);
