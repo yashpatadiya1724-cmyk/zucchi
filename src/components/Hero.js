@@ -11,7 +11,7 @@ export default function Hero() {
           playsInline 
           className={styles.video}
         >
-          <source src="/images/zucchi/hero_video.mp4" type="video/mp4" />
+          <source src="/images/zucchi/fb_hero_video.mp4" type="video/mp4" />
           {/* Fallback image if video fails or we prefer image */}
         </video>
         <div className={styles.overlay}></div>
