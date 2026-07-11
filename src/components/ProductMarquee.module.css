@@ -1,0 +1,155 @@
+.marqueeSection {
+  background-color: var(--color-bg);
+  text-align: center;
+  overflow: hidden;
+  padding: var(--spacing-xl) 0;
+}
+
+.bentoHeader {
+  max-width: 900px;
+  margin: 0 auto 4rem;
+  padding: 0 var(--spacing-md);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+.eyebrowDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.bentoHeader h2 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+
+.link {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-primary);
+  padding-bottom: 0.2rem;
+  color: var(--color-primary);
+  display: inline-block;
+  margin-top: 1.5rem;
+  transition: all var(--transition-normal);
+}
+
+.link:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Marquee Styles */
+.marqueeContainer {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  padding: 1rem 0 3rem;
+  /* Optional gradient fade at edges */
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 2rem;
+  padding-left: 2rem; /* Space before it repeats */
+  animation: scroll 40s linear infinite;
+  width: max-content;
+}
+
+.marqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+.marqueeCard {
+  width: 450px;
+  height: 600px;
+  flex-shrink: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.marqueeCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.marqueeCard:hover img {
+  transform: scale(1.05);
+}
+
+.cardOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 2rem 2rem 2rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%);
+  color: white;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cardTitle {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.cardSubtitle {
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* 
+  Since the track is duplicated, we animate from 0 to -50% of its total width.
+  Because the total width is exactly 2x the items, moving it by -50% shifts it exactly one full set.
+*/
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 992px) {
+  .marqueeCard {
+    width: 350px;
+    height: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .marqueeCard {
+    width: 280px;
+    height: 380px;
+  }
+}

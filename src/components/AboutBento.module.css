@@ -1,0 +1,186 @@
+.bentoSection {
+  background-color: var(--color-bg);
+  text-align: center;
+}
+
+.bentoHeader {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+.eyebrowDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.bentoHeader h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.bentoHeader p {
+  color: var(--color-secondary);
+  margin-bottom: 2rem;
+}
+
+.link {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-primary);
+  padding-bottom: 0.2rem;
+  color: var(--color-primary);
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.link:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 2.5rem;
+  background-color: var(--color-light-bg);
+}
+
+.cardImage {
+  padding: 0;
+  min-height: 280px;
+}
+
+.cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform var(--transition-slow);
+}
+
+.cardImage:hover img {
+  transform: scale(1.05);
+}
+
+.cardTextContent {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-heading);
+}
+
+.statLabel {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.cardTextBody {
+  margin-bottom: 2rem;
+  color: var(--color-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Specific Columns */
+.col1 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.col2 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.col2 .card {
+  flex: 1;
+}
+
+.col3 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cardLight {
+  background-color: #f3efe9; /* Creamish background */
+}
+
+.cardBlueish {
+  background-color: #eef1f6; /* Light grayish blue background */
+}
+
+.cardDark {
+  background-color: var(--color-primary);
+}
+
+.cardDark .statValue,
+.cardDark .cardTextBody {
+  color: #fff;
+}
+
+.cardDark .statLabel {
+  color: var(--color-accent);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.6) 100%);
+  z-index: 1;
+}
+
+@media (max-width: 992px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .col2 .card {
+    min-height: 500px;
+  }
+}
