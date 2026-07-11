@@ -12,7 +12,6 @@ export default function Hero() {
           className={styles.video}
         >
           <source src="/images/zucchi/fb_hero_video.mp4" type="video/mp4" />
-          {/* Fallback image if video fails or we prefer image */}
         </video>
         <div className={styles.overlay}></div>
       </div>
@@ -26,6 +25,13 @@ export default function Hero() {
         <button className={styles.cta}>
           View our materials
         </button>
+      </div>
+
+      <div className={styles.scrollIndicator}>
+        <div className={styles.mouse}>
+          <div className={styles.wheel}></div>
+        </div>
+        <span className={styles.scrollText}>Scroll</span>
       </div>
     </section>
   );
